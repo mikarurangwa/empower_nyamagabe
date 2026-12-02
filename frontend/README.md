@@ -27,6 +27,8 @@ You can also open the pages with VS Code Live Server. The scripts notice they ar
 
 | File | What it does |
 | --- | --- |
+| `js/i18n.js` | English/Kinyarwanda switch and dictionary; translates text as it appears |
+| `js/payouts.js` | Recording and checking payments to schools and health offices (leader and admin) |
 | `js/common.js` | Shared helpers: API calls, saved login, icons, money and date formatting |
 | `js/dashboard.js` | Shared state, header, switching between the website and dashboards |
 | `js/families.js` | Family cards on the home page and in the donor dashboard |
