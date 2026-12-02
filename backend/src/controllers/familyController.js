@@ -2,6 +2,7 @@ const { families } = require('../services');
 const asyncHandler = require('../utils/asyncHandler');
 
 exports.listVerified = asyncHandler(async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=30');
   res.json({ success: true, data: await families.listVerified() });
 });
 
