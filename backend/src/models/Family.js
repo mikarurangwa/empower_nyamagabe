@@ -54,7 +54,9 @@ class Family extends BaseModel {
   listVerified() {
     return this.db.all(`
       SELECT b.id, b.family_code, b.sector, b.ubudehe_category, b.support_type,
-             b.need_description, b.need_amount, b.verified_at, ${FUNDED} AS funded
+             b.need_description, b.need_amount, b.verified_at, ${FUNDED} AS funded,
+             COALESCE((SELECT SUM(x.amount) FROM disbursements x
+               WHERE x.beneficiary_id = b.id AND x.status = 'confirmed'), 0) AS disbursed
       FROM beneficiaries b
       WHERE b.verification_status = 'approved'`);
   }
