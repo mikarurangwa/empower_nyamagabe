@@ -5,7 +5,8 @@ const { clean, isPhone } = require('../utils/validators');
 const { AppError, ValidationError, ForbiddenError, NotFoundError } = require('../utils/AppError');
 
 class DonationService {
-  constructor({ donations, families, users, audit, gateway, email, webhookHash }) {
+  constructor({ donations, families, users, audit, gateway, email, webhookHash, payouts }) {
+    this.payouts = payouts;
     this.donations = donations;
     this.families = families;
     this.users = users;
@@ -104,9 +105,10 @@ class DonationService {
         return failed;
       }
 
-      await this.donations.markCompleted(donation.id, String(providerId));
-      await this.audit.add(null, 'donation_completed', 'donations', donation.id, { tx_ref: txRef });
-      this.#emailLater(donation.id);
+      if (await this.donations.markCompleted(donation.id, String(providerId))) {
+        await this.audit.add(null, 'donation_completed', 'donations', donation.id, { tx_ref: txRef });
+        this.#emailLater(donation.id);
+      }
       return `/?payment=success&tx_ref=${encodeURIComponent(txRef)}`;
     } catch (err) {
       console.error('Payment check failed:', err.message);
@@ -129,18 +131,33 @@ class DonationService {
     if (data.status === 'successful' && donation.status !== 'completed') {
       const verified = await this.gateway.verifyTransaction(data.id).catch(() => null);
       if (!paymentMatches(verified, data.tx_ref, donation)) return 200;
-      await this.donations.markCompleted(donation.id, String(data.id));
-      await this.audit.add(null, 'donation_completed_webhook', 'donations', donation.id, { tx_ref: data.tx_ref });
-      this.#emailLater(donation.id);
+      if (await this.donations.markCompleted(donation.id, String(data.id))) {
+        await this.audit.add(null, 'donation_completed_webhook', 'donations', donation.id, { tx_ref: data.tx_ref });
+        this.#emailLater(donation.id);
+      }
     } else if (data.status === 'failed' || data.status === 'cancelled') {
       await this.donations.markFailed(String(data.tx_ref), String(data.id));
     }
     return 200;
   }
 
-  listForUser(requester, userId) {
+  async listForUser(requester, userId) {
     DonationService.#checkOwner(userId, requester);
-    return this.donations.listByUser(userId);
+    const rows = await this.donations.listByUser(userId);
+    return rows.map((d) => ({ ...d, payout: DonationService.payoutStage(d.family_need, d.family_funded, d.family_disbursed) }));
+  }
+
+  // Where a family's money is: still raising, raised but not yet paid to the school or
+  // health office, partly paid, or paid with a receipt a second person has checked
+  static payoutStage(need, funded, disbursed) {
+    const n = Number(need || 0);
+    const f = Number(funded || 0);
+    const p = Number(disbursed || 0);
+    let stage = 'raising';
+    if (p > 0 && p >= f && f >= n) stage = 'paid';
+    else if (p > 0) stage = 'partly_paid';
+    else if (f >= n && n > 0) stage = 'awaiting_payout';
+    return { stage, need: n, funded: f, paidToInstitution: p };
   }
 
   listRecent() {
@@ -156,7 +173,10 @@ class DonationService {
 
   async getReceipt(requester, txRef) {
     const row = await this.findForUser(requester, txRef);
+    const payouts = this.payouts && row.beneficiary_id ? await this.payouts.confirmedForFamily(row.beneficiary_id) : [];
     return {
+      payouts,
+      payout: DonationService.payoutStage(row.family_need, row.family_funded, row.family_disbursed),
       txRef: row.transaction_id,
       providerTransactionId: row.provider_transaction_id,
       status: row.status,
