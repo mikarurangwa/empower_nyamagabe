@@ -1,4 +1,6 @@
 const BaseModel = require('./BaseModel');
+const { FUNDED } = require('./Family');
+const { CONFIRMED } = require('./Disbursement');
 
 const JOINS = `
   FROM donations d
@@ -24,7 +26,8 @@ class Donation extends BaseModel {
   findDetailsByTxRef(txRef) {
     return this.db.get(
       `SELECT d.*, u.name AS donor_name, u.email AS donor_email, u.phone AS donor_phone,
-              b.family_code, b.sector AS family_sector, b.ubudehe_category
+              b.family_code, b.sector AS family_sector, b.ubudehe_category, b.need_amount AS family_need,
+              ${FUNDED} AS family_funded, ${CONFIRMED} AS family_disbursed
        ${JOINS} WHERE d.transaction_id = ?`,
       [txRef]
     );
@@ -34,9 +37,11 @@ class Donation extends BaseModel {
     return this.db.get(`SELECT d.*, u.name AS donor_name, u.email AS donor_email, b.family_code ${JOINS} WHERE d.id = ?`, [id]);
   }
 
+  // Each donation with where its family's money is now: raised, and paid to the institution
   listByUser(userId) {
     return this.db.all(
-      `SELECT d.*, b.family_code, b.sector AS family_sector ${JOINS}
+      `SELECT d.*, b.family_code, b.sector AS family_sector, b.need_amount AS family_need,
+              ${FUNDED} AS family_funded, ${CONFIRMED} AS family_disbursed ${JOINS}
        WHERE d.user_id = ? ORDER BY d.created_at DESC, d.id DESC`,
       [userId]
     );
@@ -46,12 +51,23 @@ class Donation extends BaseModel {
     return this.db.all(`SELECT d.*, u.name AS donor_name, b.family_code ${JOINS} ORDER BY d.created_at DESC, d.id DESC LIMIT ?`, [limit]);
   }
 
-  markCompleted(id, providerId) {
-    return this.db.run(
+  // Only a pending donation can complete, so a callback and a webhook arriving
+  // together can't both count it. Returns true if this call made the change.
+  async markCompleted(id, providerId) {
+    const result = await this.db.run(
       `UPDATE donations SET status = 'completed', provider_transaction_id = ?, updated_at = CURRENT_TIMESTAMP
-       WHERE id = ?`,
+       WHERE id = ? AND status != 'completed'`,
       [providerId, id]
     );
+    return result.changes > 0;
+  }
+
+  async userGaveToFamily(userId, familyId) {
+    const row = await this.db.get(
+      `SELECT 1 AS yes FROM donations WHERE user_id = ? AND beneficiary_id = ? AND status = 'completed' LIMIT 1`,
+      [userId, familyId]
+    );
+    return Boolean(row);
   }
 
   markFailed(txRef, providerId = null) {
