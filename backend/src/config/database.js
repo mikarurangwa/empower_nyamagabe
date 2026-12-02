@@ -14,7 +14,20 @@ class Database {
     }
     return new Promise((resolve, reject) => {
       this.#conn = new sqlite3.Database(target, (err) => (err ? reject(err) : resolve()));
-    });
+    }).then(() => this.#tune(target));
+  }
+
+  // Settings that make one SQLite file safe for many users at once:
+  // - WAL lets readers keep reading while one writer writes
+  // - busy_timeout makes a second writer wait up to 5 s instead of failing
+  // - foreign_keys makes SQLite enforce the REFERENCES in the migrations
+  async #tune(target) {
+    await this.run('PRAGMA foreign_keys = ON');
+    await this.run('PRAGMA busy_timeout = 5000');
+    if (target !== ':memory:') {
+      await this.run('PRAGMA journal_mode = WAL');
+      await this.run('PRAGMA synchronous = NORMAL');
+    }
   }
 
   // Turso returns rows as arrays with column names; turn them into plain objects
