@@ -1,4 +1,5 @@
-const { donations, receipts } = require('../services');
+const { donations, receipts, payouts } = require('../services');
+const env = require('../config/env');
 const asyncHandler = require('../utils/asyncHandler');
 const { baseUrl } = require('../utils/helpers');
 
@@ -30,9 +31,10 @@ exports.receipt = asyncHandler(async (req, res) => {
 
 exports.receiptPdf = asyncHandler(async (req, res) => {
   const donation = await donations.findForUser(req.user, req.params.txRef);
+  const paid = donation.beneficiary_id ? await payouts.confirmedForFamily(donation.beneficiary_id) : [];
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="receipt-${donation.transaction_id}.pdf"`);
-  receipts.writePdf(donation, res);
+  receipts.writePdf(donation, res, paid, env.flutterwave.testMode);
 });
 
 exports.status = asyncHandler(async (req, res) => {
