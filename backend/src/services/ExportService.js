@@ -8,11 +8,14 @@ const COLUMNS = {
   families: ['id', 'family_code', 'name', 'phone', 'sector', 'cell', 'village', 'ubudehe_category',
     'household_size', 'need_type', 'need_description', 'need_amount', 'funded', 'verification_status',
     'verification_notes', 'verified_at', 'supporting_notes', 'created_at'],
+  disbursements: ['id', 'family_code', 'sector', 'amount', 'institution_type', 'institution_name',
+    'institution_reference', 'paid_on', 'channel', 'status', 'proof_sha256', 'recorded_by', 'confirmed_by',
+    'confirmed_at', 'review_notes', 'created_at'],
 };
 
 class ExportService {
-  constructor({ donations, families }) {
-    this.sources = { donations, families };
+  constructor({ donations, families, disbursements }) {
+    this.sources = { donations, families, disbursements };
     this.exporters = new Map([new CsvExporter(), new XlsxExporter()].map((e) => [e.extension, e]));
   }
 
