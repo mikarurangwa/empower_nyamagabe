@@ -1,6 +1,6 @@
 {
   "name": "empower-nyamagabe-backend",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "API for Empower Nyamagabe, a donation platform for verified families in Nyamagabe District, Rwanda",
   "main": "server.js",
   "scripts": {
@@ -9,7 +9,9 @@
     "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
     "test:unit": "node --test tests/unit/*.test.js",
     "test:integration": "node --test tests/integration/*.test.js",
-    "test:load": "node tests/performance/load.js"
+    "test:load": "node tests/performance/load.js",
+    "seed": "node scripts/seed.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=tests/** tests/unit/*.test.js tests/integration/*.test.js"
   },
   "author": "Rurangwa Mika",
   "license": "MIT",
@@ -17,6 +19,7 @@
     "@libsql/client": "^0.18.0",
     "axios": "^1.6.0",
     "bcryptjs": "^2.4.3",
+    "compression": "^1.8.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "exceljs": "^4.4.0",
