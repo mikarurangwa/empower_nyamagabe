@@ -4,12 +4,13 @@ class ReportService {
   }
 
   async summary() {
-    const [totals, byPurpose, byStatus, families, need] = await Promise.all([
+    const [totals, byPurpose, byStatus, families, need, payouts] = await Promise.all([
       this.reports.donationTotals(),
       this.reports.byPurpose(),
       this.reports.byStatus(),
       this.reports.familiesByStatus(),
       this.reports.needVsFunding(),
+      this.reports.disbursementTotals(),
     ]);
 
     const countOf = (status) => Number((families.find((f) => f.status === status) || {}).count || 0);
@@ -25,6 +26,12 @@ class ReportService {
       fullyFundedFamilies: need.fully_funded,
       totalNeed: need.total_need,
       stillNeeded: Math.max(0, need.total_need - need.total_funded),
+      // Raised money that has been paid to schools and health offices, with a receipt
+      // checked by a second person
+      paidToInstitutions: Number(payouts.confirmed),
+      payoutsAwaitingCheck: Number(payouts.awaiting_check),
+      confirmedPayouts: Number(payouts.confirmed_count),
+      notYetPaidOut: Math.max(0, Number(totals.total_raised) - Number(payouts.confirmed)),
       byPurpose,
       byStatus,
       updatedAt: new Date().toISOString(),
