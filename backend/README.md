@@ -12,6 +12,7 @@ You need Node.js 20 or newer.
 cd backend
 npm install
 cp .env.example .env      # Windows: copy .env.example .env
+npm run seed              # optional demo data
 ```
 
 Open `.env` and set `JWT_SECRET` (any long random string) and `ADMIN_PASSWORD`. Then:
@@ -37,6 +38,9 @@ Settings live in `backend/.env`.
 | `FLW_WEBHOOK_SECRET_HASH` | No | Only if you set up a Flutterwave webhook. |
 | `PORT`, `DB_PATH` | No | Default to `3000` and `./empower_nyamagabe.db`. |
 | `AUTH_RATE_LIMIT` | No | Login, sign-up and reset attempts allowed per 15 minutes. Default `20`. |
+| `API_RATE_LIMIT`, `DONATION_RATE_LIMIT`, `UPLOAD_RATE_LIMIT` | No | API requests per IP per 15 min (600), donation attempts per donor per hour (20), receipt uploads per user per hour (30). |
+| `PAYMENTS_MODE` | No | `test` (default) shows the test-mode banner. |
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | No | Use hosted SQLite (Turso) instead of the local file. |
 | `SMTP_*`, `ADMIN_NOTIFY_EMAIL` | No | Email for receipts and password resets. Without it, reset links are printed in the terminal. |
 
 ## Folder structure
