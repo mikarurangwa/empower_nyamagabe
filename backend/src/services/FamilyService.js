@@ -55,6 +55,7 @@ class FamilyService {
       needAmount: r.need_amount,
       funded: Number(r.funded),
       remaining: remainingNeed(r),
+      paidToInstitution: Number(r.disbursed || 0),
       verifiedAt: r.verified_at,
     }));
     return rankFamilies(list);
