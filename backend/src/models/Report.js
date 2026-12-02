@@ -28,6 +28,14 @@ class Report extends BaseModel {
     return this.db.all('SELECT verification_status AS status, COUNT(*) AS count FROM beneficiaries GROUP BY verification_status');
   }
 
+  disbursementTotals() {
+    return this.db.get(`
+      SELECT COALESCE(SUM(CASE WHEN status = 'confirmed' THEN amount ELSE 0 END), 0) AS confirmed,
+             COALESCE(SUM(CASE WHEN status = 'recorded' THEN amount ELSE 0 END), 0) AS awaiting_check,
+             COALESCE(SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END), 0) AS confirmed_count
+      FROM disbursements`);
+  }
+
   needVsFunding() {
     return this.db.get(`
       SELECT COALESCE(SUM(b.need_amount), 0) AS total_need,
