@@ -29,6 +29,21 @@ document.addEventListener('click', async (e) => {
   const decision = target.closest('[data-decision]');
   if (decision) return decide(decision.dataset.decision);
 
+  const payFamily = target.closest('[data-pay-family]');
+  if (payFamily) return openPayoutForm(payFamily.dataset.payFamily);
+
+  const payoutReview = target.closest('[data-payout-review]');
+  if (payoutReview) return openPayoutReview(payoutReview.dataset.payoutReview);
+
+  const payoutDecision = target.closest('[data-payout-decision]');
+  if (payoutDecision) return decidePayout(payoutDecision.dataset.payoutDecision);
+
+  const donorProof = target.closest('[data-open-proof]');
+  if (donorProof) return openProof(donorProof.dataset.openProof);
+
+  const retry = target.closest('[data-retry-families]');
+  if (retry) return loadFamilies();
+
   const exportBtn = target.closest('[data-export]');
   if (exportBtn) {
     const file = exportBtn.dataset.export;
@@ -52,6 +67,8 @@ document.addEventListener('click', async (e) => {
     case 'submit-family': return openFamilyForm();
     case 'refresh-report': return api('/admin/reports/summary').then((r) => renderReport(r.data));
     case 'refresh-audit': return loadAudit();
+    case 'record-payout': return openPayoutForm();
+    case 'open-proof': return openProof(payoutState.reviewing);
     default:
   }
 });
@@ -87,11 +104,18 @@ state.user = session.get().user;
 updateHeader();
 paintHeader();
 loadFamilies();
+showTestBanner();
+
+// Redraw what was built in JavaScript when the language changes
+document.addEventListener('langchange', () => {
+  renderAllFamilyLists();
+  if (document.body.classList.contains('in-dashboard')) openDashboard();
+});
 
 const params = new URLSearchParams(window.location.search);
 const payment = params.get('payment');
 if (params.has('open') || payment) window.history.replaceState({}, '', window.location.pathname);
 
 if (params.get('open') === 'dashboard' || payment === 'success') openDashboard();
-if (payment === 'success') toast('Payment confirmed. Thank you!');
-if (payment === 'failed') toast('The payment failed or was cancelled.', 'error');
+if (payment === 'success') toast(t('Payment confirmed. Thank you!'));
+if (payment === 'failed') toast(t('The payment failed or was cancelled.'), 'error');
