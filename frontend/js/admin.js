@@ -27,7 +27,7 @@ function renderAdminDonations(rows) {
           <td>${escapeHtml(d.donor_name)}${d.is_anonymous ? ' <span class="muted">(anonymous)</span>' : ''}</td>
           <td>${escapeHtml(d.family_code || '–')}</td>
           <td>${money(d.amount)}</td>
-          <td>${escapeHtml(NEED_LABELS[d.purpose] || d.purpose)}</td>
+          <td>${escapeHtml(needLabel(d.purpose))}</td>
           <td>${formatDate(d.created_at)}</td>
           <td>${statusBadge(d.status)}</td>
         </tr>`).join('')
@@ -55,7 +55,7 @@ function renderReport(r) {
     const pct = Math.round((p.total / total) * 100);
     return `
       <div class="bar-row">
-        <div><strong>${escapeHtml(NEED_LABELS[p.purpose] || p.purpose)}</strong><span>${money(p.total)} (${pct}%)</span></div>
+        <div><strong>${escapeHtml(needLabel(p.purpose))}</strong><span>${money(p.total)} (${pct}%)</span></div>
         <div class="progress"><span style="width:${Math.max(2, pct)}%"></span></div>
       </div>`;
   }).join('') || '<p class="muted">No completed donations yet.</p>';
@@ -108,6 +108,7 @@ async function loadAdmin() {
     $('adminVerified').textContent = report.data.verifiedFamilies;
     $('adminPending').textContent = report.data.pendingFamilies;
     await loadAudit();
+    loadPayouts();
   } catch (err) {
     if (err.status === 401) return expiredSession();
     toast(err.message, 'error');
