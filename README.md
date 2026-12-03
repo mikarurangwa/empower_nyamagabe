@@ -47,7 +47,7 @@ The website and this README describe only what the code does.
 | Two-person approval of every family, limited to the leader's sector, with a written reason for every rejection | Check households against the Imibereho registry; leaders enter the Ubudehe category themselves |
 | Flutterwave checkout for Mobile Money and card, confirmed with Flutterwave's own record (status, reference, amount, currency) | Take real money: payments run in Flutterwave **test mode**, and every page shows a banner saying so |
 | Records each payment to a school or health office with the institution's name, receipt number, date, channel and receipt file (PDF/JPG/PNG), and a SHA-256 fingerprint of the file |  |
-| A second person must confirm each payment record before donors see it; donors who gave to that family can open the receipt if names on it were covered | Let the school or health office log in to confirm the payment itself; the leader checks the receipt number by phone |
+| A second person must confirm each payment record before donors see it; donors who gave to that family can open the receipt if names on it were covered |  |
 | |
 
 ## 2. Requirements
