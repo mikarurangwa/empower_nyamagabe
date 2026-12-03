@@ -10,6 +10,8 @@ process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = 'load-test';
 process.env.BCRYPT_ROUNDS = '4';
 process.env.DB_PATH = dbFile;
+// One machine sends all the traffic here, so the per-IP limit would block it
+process.env.API_RATE_LIMIT = '100000000';
 
 const db = require('../../src/config/database');
 const runMigrations = require('../../migrations');
