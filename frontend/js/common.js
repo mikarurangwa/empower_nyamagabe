@@ -9,6 +9,7 @@ const API_BASE = (() => {
 })();
 
 const NEED_LABELS = { education: 'School fees', health: 'Mutuelle de Santé' };
+const needLabel = (type) => t(NEED_LABELS[type] || type || '');
 
 const session = {
   get() {
@@ -33,16 +34,23 @@ const session = {
 
 async function api(path, options = {}) {
   const { token } = session.get();
+  const { timeoutMs = 30000, ...fetchOptions } = options;
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
   if (token) headers.Authorization = `Bearer ${token}`;
 
+  // Give up after a while instead of leaving the page on "Loading…" forever
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res;
   try {
-    res = await fetch(API_BASE + path, { ...options, headers });
+    res = await fetch(API_BASE + path, { ...fetchOptions, headers, signal: controller.signal });
   } catch (err) {
-    throw new Error('Could not reach the server. Check your connection and try again.');
+    clearTimeout(timer);
+    if (err.name === 'AbortError') throw new Error(t('The server took too long to answer. Please try again.'));
+    throw new Error(t('Could not reach the server. Check your connection and try again.'));
   }
 
+  clearTimeout(timer);
   const data = await res.json().catch(() => ({}));
   if (!res.ok || data.success === false) {
     const error = new Error(data.message || `Request failed (${res.status})`);
@@ -106,7 +114,17 @@ const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="/icons.s
 
 function statusBadge(status) {
   const s = String(status || '').toLowerCase();
-  return `<span class="status ${escapeHtml(s)}">${escapeHtml(s)}</span>`;
+  return `<span class="status ${escapeHtml(s)}">${escapeHtml(t(s))}</span>`;
+}
+
+// While payments run in Flutterwave test mode, every page says so
+async function showTestBanner() {
+  try {
+    const { data } = await api('/public/config');
+    if (data.paymentsTestMode) document.querySelectorAll('[data-test-banner]').forEach((el) => el.classList.remove('hidden'));
+  } catch (err) {
+    // the banner is a reminder only; the page still works without it
+  }
 }
 
 // Show / hide password buttons
@@ -117,5 +135,5 @@ document.addEventListener('click', (e) => {
   const show = input.type === 'password';
   input.type = show ? 'text' : 'password';
   btn.innerHTML = icon(show ? 'eye-slash' : 'eye');
-  btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  btn.setAttribute('aria-label', t(show ? 'Hide password' : 'Show password'));
 });
