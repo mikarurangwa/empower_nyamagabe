@@ -10,6 +10,7 @@
 </head>
 <body>
 
+<div class="test-banner hidden" data-test-banner role="note">Pilot version: payments run in Flutterwave test mode. No real money is collected or paid out.</div>
 <header class="header header-over" id="siteHeader">
   <div class="container header-inner">
     <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#256b45"/><circle cx="21" cy="11" r="5" fill="#f4c534"/><path d="M0 24c5-6 10-8 15-5 5-5 11-6 17-1v6a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f3f6f1"/></svg>Empower Nyamagabe</a>
@@ -20,6 +21,7 @@
       <li><a href="#why">Why it matters</a></li>
       <li><a href="/impact">Impact</a></li>
     </ul>
+    <div class="lang-switch" data-lang-switch></div>
     <div class="header-actions" data-guest>
       <a href="/login" class="btn btn-ghost btn-sm">Log in</a>
       <a href="/signup" class="btn btn-sun btn-sm">Sign up</a>
@@ -36,6 +38,7 @@
     <a href="#families">Families</a>
     <a href="#why">Why it matters</a>
     <a href="/impact">Impact</a>
+    <div class="lang-switch" data-lang-switch></div>
     <div class="header-actions" data-guest>
       <a href="/login" class="btn btn-ghost">Log in</a>
       <a href="/signup" class="btn btn-sun">Sign up</a>
@@ -55,7 +58,7 @@
     <div class="container hero-inner">
       <div class="hero-place"><svg class="icon" aria-hidden="true"><use href="/icons.svg#location-dot"></use></svg> Nyamagabe District, Southern Province</div>
       <h1>Help a child stay in school and a family stay insured.</h1>
-      <p>Some families here can't pay for both school fees and Mutuelle de Santé, so one goes unpaid. Choose a family checked by local leaders, give from 100 RWF with Mobile Money, and see exactly where your money went.</p>
+      <p>Some families here can't pay for both school fees and Mutuelle de Santé, so one goes unpaid. Choose a family checked by two local leaders, give from 100 RWF with Mobile Money or card, and follow your gift until the school or health office receipt has been checked.</p>
       <div class="hero-actions">
         <a href="#families" class="btn btn-sun btn-lg">Choose a family</a>
         <a href="#how" class="btn btn-ghost btn-lg">How it works</a>
@@ -75,9 +78,9 @@
       <div class="about-copy">
         <h2>Giving you can follow from start to finish</h2>
         <p>Empower Nyamagabe helps families in Nyamagabe District with two costs that decide a lot: school fees, and Mutuelle de Santé, the community health insurance that covers a household when someone falls ill. When a family can't afford both, children are often the ones who leave school.</p>
-        <p>Families are put forward by Umudugudu and Ubudehe leaders who know them. Every donation is recorded against one family and one need.</p>
+        <p>Families are put forward by Umudugudu and Ubudehe leaders who know them, and a second person checks each one. Every donation is recorded against one family and one need. Once a family's need is covered, Empower Nyamagabe pays the school or the Mutuelle de Santé office directly, never the family in cash, and records the institution's receipt.</p>
         <ul class="promises">
-          <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg></span><span>Every family is approved by a local leader before you can see it.</span></li>
+          <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg></span><span>Every family is approved by a second person before you can see it.</span></li>
           <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg></span><span>Names, phone numbers and villages are never shown to donors.</span></li>
           <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg></span><span>No bank account needed. Mobile Money works.</span></li>
         </ul>
@@ -86,7 +89,7 @@
         <h3>What your donation pays for</h3>
         <div class="pays-item"><strong>School fees</strong><span>Term fees for children in primary and secondary school.</span></div>
         <div class="pays-item"><strong>Mutuelle de Santé</strong><span>The yearly health insurance contribution for a household.</span></div>
-        <div class="pays-item"><strong>Nothing else</strong><span>Your money goes to the need you chose, and your history shows which family received it.</span></div>
+        <div class="pays-item"><strong>Nothing else</strong><span>Your money goes to the need you chose. Your history shows the family, and later the school or health office that was paid and its receipt number.</span></div>
       </aside>
     </div>
   </section>
@@ -110,10 +113,21 @@
           <p>Pay with Mobile Money or card on Flutterwave's checkout page. We never see your payment details.</p>
         </li>
         <li class="step">
+          <h3>We pay the school or health office</h3>
+          <p>When the need is covered, the administrator pays the institution and uploads its receipt. A second person checks it before it shows as paid.</p>
+        </li>
+        <li class="step">
           <h3>You see where it went</h3>
-          <p>Your history shows the family code, the need and the payment reference for every donation.</p>
+          <p>Your history shows the family, the need, your payment reference and whether the money has reached the school or health office.</p>
         </li>
       </ol>
+      <div class="note-box pilot-note">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#circle-info"></use></svg>
+        <div>
+          <strong>What this pilot does not do yet</strong>
+          <span>Payments run in Flutterwave test mode, so no real money moves. Payments to schools and health offices are made by the administrator outside the platform (bank, SACCO or Mobile Money merchant) and then recorded here with the receipt; they are not sent automatically. We check each receipt by phone with the institution, but the institution does not log in to confirm it itself.</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -122,7 +136,7 @@
       <div class="families-head">
         <div class="section-head">
           <h2>Families you can help today</h2>
-          <p class="lead">Every family here has been checked by their local leaders. Choose one, and your gift goes straight to their school fees or health cover. Names stay private, so each family is shown by a code.</p>
+          <p class="lead">Every family here has been checked by two local leaders. Choose one, and your gift is kept for their school fees or health cover and paid to the school or health office once the need is covered. Names stay private, so each family is shown by a code.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter by need" data-filter-group="landing">
           <button type="button" class="filter-btn active" data-filter="all">All</button>
@@ -130,7 +144,7 @@
           <button type="button" class="filter-btn" data-filter="health">Mutuelle de Santé</button>
         </div>
       </div>
-      <div class="family-grid" id="landingFamilies"><p class="muted">Loading families…</p></div>
+      <div class="family-grid" id="landingFamilies" aria-busy="true"></div>
     </div>
   </section>
 
@@ -169,6 +183,10 @@
         <div class="trust-item">
           <svg class="icon" aria-hidden="true"><use href="/icons.svg#receipt"></use></svg>
           <div><h3>Every donation recorded</h3><p>Each donation is tied to one family and one need, with its Flutterwave reference and a receipt you can download.</p></div>
+        </div>
+        <div class="trust-item">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#clipboard-check"></use></svg>
+          <div><h3>Every payout checked</h3><p>Payments to schools and health offices are recorded with the institution's receipt number and checked by a second person before donors see them.</p></div>
         </div>
         <div class="trust-item">
           <svg class="icon" aria-hidden="true"><use href="/icons.svg#lock"></use></svg>
@@ -239,7 +257,8 @@
       <button type="button" data-view="donor-give"><svg class="icon" aria-hidden="true"><use href="/icons.svg#hand-holding-heart"></use></svg>Donate</button>
       <button type="button" data-view="donor-history"><svg class="icon" aria-hidden="true"><use href="/icons.svg#clock-rotate-left"></use></svg>My donations</button>
     </nav>
-    <p class="dash-tip">Choose a family under Families. Your donation goes to that family's need.</p>
+    <p class="dash-tip">Choose a family under Families. Your donation is kept for that family's need and paid to the school or health office once the need is covered.</p>
+    <div class="lang-switch lang-switch-dash" data-lang-switch></div>
     <button type="button" class="btn btn-ghost btn-block" data-action="home"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"></use></svg> Back to website</button>
   </aside>
   <div class="dash-main">
@@ -328,7 +347,7 @@
 
     <div class="panel-view" id="donor-history">
       <div class="card">
-        <div class="card-head"><div><h2>My donations</h2><p>Every donation with its family, need and payment reference.</p></div></div>
+        <div class="card-head"><div><h2>My donations</h2><p>Every donation with its family, need, payment reference, and whether the money has reached the school or health office.</p></div></div>
         <div id="donationHistory"><p class="muted">Loading…</p></div>
       </div>
     </div>
@@ -342,9 +361,11 @@
     <div class="dash-user"><strong data-user-name>Leader</strong><span id="leaderSectorLabel">Local leader</span></div>
     <nav class="dash-nav" aria-label="Leader menu">
       <button type="button" class="active" data-view="leader-queue"><svg class="icon" aria-hidden="true"><use href="/icons.svg#clipboard-check"></use></svg>Families</button>
+      <button type="button" data-view="leader-payouts"><svg class="icon" aria-hidden="true"><use href="/icons.svg#receipt"></use></svg>Payments to schools</button>
       <button type="button" data-view="leader-guide"><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open"></use></svg>Guidelines</button>
     </nav>
     <p class="dash-tip">You can't approve a family you submitted. Another leader or the administrator reviews it.</p>
+    <div class="lang-switch lang-switch-dash" data-lang-switch></div>
     <button type="button" class="btn btn-ghost btn-block" data-action="home"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"></use></svg> Back to website</button>
   </aside>
   <div class="dash-main">
@@ -370,6 +391,31 @@
       </div>
     </div>
 
+
+    <div class="panel-view" id="leader-payouts">
+      <div class="card">
+        <div class="card-head">
+          <div><h2>Families with donated money to pay out</h2><p>Donated money not yet paid to the school or health office. Schools accept part-payments, so a family does not have to be fully funded.</p></div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="record-payout"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg> Record a payment</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Need</th><th>Raised</th><th>Left to pay out</th><th></th></tr></thead>
+            <tbody data-payout-payable><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Payment records</h2><p>Someone other than the person who recorded a payment must check its receipt.</p></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Paid to</th><th>Receipt no.</th><th>Amount</th><th>Recorded by</th><th>Status</th><th></th></tr></thead>
+            <tbody data-payout-queue><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div class="panel-view" id="leader-guide">
       <div class="card guide">
         <div class="card-head"><div><h2>Reviewing a family</h2></div></div>
@@ -379,6 +425,8 @@
           <li><strong>Keep the public description anonymous.</strong> Donors read it, so leave out names, phone numbers and the village.</li>
           <li><strong>Give a reason when you reject.</strong> It is saved in the audit log.</li>
           <li><strong>Taking part is voluntary.</strong> A family's choice never affects whether it gets other help.</li>
+          <li><strong>Checking a payment.</strong> Open the receipt, make sure the institution, amount and receipt number match, and call the school bursar or the Mutuelle office if anything looks wrong.</li>
+          <li><strong>Cover names on receipts</strong> before ticking "names covered". Only then can donors who gave to that family see the file.</li>
         </ul>
       </div>
     </div>
@@ -394,10 +442,12 @@
       <button type="button" class="active" data-view="admin-overview"><svg class="icon" aria-hidden="true"><use href="/icons.svg#house"></use></svg>Overview</button>
       <button type="button" data-view="admin-families"><svg class="icon" aria-hidden="true"><use href="/icons.svg#clipboard-check"></use></svg>Families</button>
       <button type="button" data-view="admin-donations"><svg class="icon" aria-hidden="true"><use href="/icons.svg#money-bill-wave"></use></svg>Donations</button>
+      <button type="button" data-view="admin-payouts"><svg class="icon" aria-hidden="true"><use href="/icons.svg#receipt"></use></svg>Payouts</button>
       <button type="button" data-view="admin-leaders"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user-tie"></use></svg>Local leaders</button>
       <button type="button" data-view="admin-reports"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chart-column"></use></svg>Reports</button>
       <button type="button" data-view="admin-audit"><svg class="icon" aria-hidden="true"><use href="/icons.svg#list"></use></svg>Audit log</button>
     </nav>
+    <div class="lang-switch lang-switch-dash" data-lang-switch></div>
     <button type="button" class="btn btn-ghost btn-block" data-action="home"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"></use></svg> Back to website</button>
   </aside>
   <div class="dash-main">
@@ -465,6 +515,32 @@
           <table>
             <thead><tr><th>Donor</th><th>Family</th><th>Amount</th><th>Need</th><th>Date</th><th>Status</th></tr></thead>
             <tbody data-admin-donations></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="panel-view" id="admin-payouts">
+      <div class="card">
+        <div class="card-head">
+          <div><h2>Families with donated money to pay out</h2><p>Donated money not yet paid to the school or health office. Schools accept part-payments, so a family does not have to be fully funded.</p></div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="record-payout"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg> Record a payment</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Need</th><th>Raised</th><th>Left to pay out</th><th></th></tr></thead>
+            <tbody data-payout-payable><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Payment records</h2><p>Someone other than the person who recorded a payment must check its receipt.</p></div>
+          <button type="button" class="btn btn-outline btn-sm" data-export="disbursements.csv"><svg class="icon" aria-hidden="true"><use href="/icons.svg#file-csv"></use></svg> CSV</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Paid to</th><th>Receipt no.</th><th>Amount</th><th>Recorded by</th><th>Status</th><th></th></tr></thead>
+            <tbody data-payout-queue><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -597,12 +673,80 @@
   </div>
 </div>
 
+
+<!-- Record a payment to a school or health office -->
+<div class="modal" id="payoutModal" role="dialog" aria-modal="true" aria-labelledby="payoutModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="payoutModalTitle">Record a payment to an institution</h2>
+      <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" style="margin-bottom:1.25rem">Record a payment only after the money has reached the school or Mutuelle de Santé office. Attach the institution's receipt. Another leader or the administrator will check it.</p>
+      <form id="payoutForm" novalidate>
+        <div class="field">
+          <label for="payoutFamily">Family</label>
+          <select id="payoutFamily" required><option value="">Choose…</option></select>
+          <span class="hint" id="payoutAvailable"></span>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="payoutAmount">Amount paid (RWF)</label><input type="number" id="payoutAmount" min="1" required></div>
+          <div class="field"><label for="payoutDate">Date paid</label><input type="date" id="payoutDate" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="payoutInstitution">School or health office</label><input type="text" id="payoutInstitution" maxlength="160" required placeholder="e.g. GS Kigeme"></div>
+          <div class="field"><label for="payoutReference">Institution receipt number</label><input type="text" id="payoutReference" maxlength="80" required></div>
+        </div>
+        <div class="field">
+          <label for="payoutChannel">How it was paid</label>
+          <select id="payoutChannel" required>
+            <option value="">Choose…</option>
+            <option value="bank_transfer">Bank transfer to the institution's account</option>
+            <option value="mobile_money_merchant">Mobile Money to the institution's merchant code</option>
+            <option value="sacco">Deposit at the SACCO</option>
+            <option value="cash_with_receipt">Cash at the institution, with a stamped receipt</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="payoutFile">Receipt (PDF, JPG or PNG, up to 2 MB)</label>
+          <input type="file" id="payoutFile" accept="application/pdf,image/jpeg,image/png,image/webp" required>
+        </div>
+        <label class="check"><input type="checkbox" id="payoutRedacted"> Names and other personal details are covered on this file, so donors to this family may see it</label>
+        <div class="modal-actions"><button type="submit" class="btn btn-primary btn-block">Save for checking</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Check a payment record -->
+<div class="modal" id="payoutReviewModal" role="dialog" aria-modal="true" aria-labelledby="payoutReviewTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="payoutReviewTitle">Check payment</h2>
+      <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="payoutReviewDetails"></div>
+      <button type="button" class="btn btn-outline btn-block" data-action="open-proof" style="margin-top:1rem"><svg class="icon" aria-hidden="true"><use href="/icons.svg#receipt"></use></svg> Open the receipt</button>
+      <div id="payoutReviewActions" style="margin-top:1.25rem">
+        <div class="field"><label for="payoutReviewNotes">Notes <span class="muted">(required when rejecting)</span></label><textarea id="payoutReviewNotes" rows="3" maxlength="500" placeholder="e.g. Called the bursar, receipt number matches"></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary btn-block" data-payout-decision="confirm">Confirm payment</button>
+          <button type="button" class="btn btn-outline btn-block" data-payout-decision="reject">Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/i18n.js"></script>
 <script src="/js/common.js"></script>
 <script src="/js/dashboard.js"></script>
 <script src="/js/families.js"></script>
 <script src="/js/donor.js"></script>
 <script src="/js/leader.js"></script>
 <script src="/js/admin.js"></script>
+<script src="/js/payouts.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>
