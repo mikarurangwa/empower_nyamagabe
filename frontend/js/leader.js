@@ -10,11 +10,12 @@ function reviewButton(f) {
 }
 
 function needCell(f) {
-  return `${escapeHtml(NEED_LABELS[f.support_type])}<div class="muted">${money(f.need_amount)}</div>`;
+  return `${escapeHtml(needLabel(f.support_type))}<div class="muted">${money(f.need_amount)}</div>`;
 }
 
 async function loadLeader() {
-  $('leaderSectorLabel').textContent = state.user.sector ? `${state.user.sector} sector` : 'No sector yet';
+  $('leaderSectorLabel').textContent = state.user.sector ? t('{sector} sector', { sector: state.user.sector }) : t('No sector yet');
+  loadPayouts();
   try {
     await loadQueue();
   } catch (err) {
@@ -59,7 +60,7 @@ function openReview(id) {
     row('Village', f.village),
     row('Ubudehe category', f.ubudehe_category),
     row('Household size', f.household_size),
-    row('Need', NEED_LABELS[f.support_type]),
+    row('Need', needLabel(f.support_type)),
     row('Amount needed', money(f.need_amount)),
     row('Public description', f.need_description),
     row('Notes for reviewer', f.notes),
