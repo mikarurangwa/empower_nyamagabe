@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+  <div class="test-banner hidden" data-test-banner role="note">Pilot version: payments run in Flutterwave test mode. No real money is collected or paid out.</div>
   <div class="auth">
     <section class="auth-side">
       <div class="auth-side-inner">
@@ -26,6 +27,7 @@
     </section>
     <main class="auth-main">
       <div class="auth-card">
+        <div class="lang-switch lang-switch-auth" data-lang-switch></div>
         <h2>Create an account</h2>
         <p>Give a phone number, an email address, or both.</p>
         <div class="alert" id="formAlert" role="alert" hidden></div>
@@ -60,6 +62,7 @@
       </div>
     </main>
   </div>
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/auth.js"></script>
 </body>
