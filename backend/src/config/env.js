@@ -15,6 +15,11 @@ module.exports = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
   authRateLimit: Number(process.env.AUTH_RATE_LIMIT) || 20,
+  rateLimits: {
+    api: Number(process.env.API_RATE_LIMIT) || 600,
+    donations: Number(process.env.DONATION_RATE_LIMIT) || 20,
+    uploads: Number(process.env.UPLOAD_RATE_LIMIT) || 30,
+  },
 
   admin: {
     email: (process.env.ADMIN_EMAIL || 'admin@empowernyamagabe.org').toLowerCase(),
@@ -23,6 +28,9 @@ module.exports = {
 
   flutterwave: {
     secretKey: process.env.FLW_SECRET_KEY || '',
+    // Live only when the operator says so AND the key is not a test key (test keys
+    // contain "TEST"). While in test mode the site shows a banner that no real money moves.
+    testMode: process.env.PAYMENTS_MODE !== 'live' || /TEST/i.test(process.env.FLW_SECRET_KEY || ''),
     webhookHash: process.env.FLW_WEBHOOK_SECRET_HASH || '',
     baseUrl: 'https://api.flutterwave.com/v3',
   },
