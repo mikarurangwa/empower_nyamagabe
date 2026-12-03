@@ -3,6 +3,9 @@
 const state = {
   user: null,
   families: [],
+  familiesStatus: 'loading',
+  familiesError: '',
+  slowServer: false,
   landingFilter: 'all',
   dashFilter: 'all',
   queue: [],
@@ -37,7 +40,7 @@ function logout() {
   state.user = null;
   updateHeader();
   showWebsite();
-  toast('You have logged out.');
+  toast(t('You have logged out.'));
 }
 
 function showWebsite() {
