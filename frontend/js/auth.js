@@ -114,3 +114,5 @@ if (resetForm) {
     });
   });
 }
+
+showTestBanner();
