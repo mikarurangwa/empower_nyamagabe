@@ -13,7 +13,7 @@ function renderByNeed(rows) {
     const pct = Math.round((r.total / total) * 100);
     return `
       <div class="bar-row">
-        <div><strong>${escapeHtml(NEED_LABELS[r.purpose] || r.purpose)}</strong><span>${money(r.total)} (${pct}%)</span></div>
+        <div><strong>${escapeHtml(needLabel(r.purpose))}</strong><span>${money(r.total)} (${pct}%)</span></div>
         <div class="progress"><span style="width:${Math.max(2, pct)}%"></span></div>
       </div>`;
   }).join('');
@@ -25,12 +25,16 @@ async function loadImpact() {
     const set = (id, text) => { document.getElementById(id).textContent = text; };
 
     set('totalRaised', money(data.totalRaised));
-    set('donationCount', `from ${plural(data.donationCount, 'donation')} by ${plural(data.donorCount, 'donor')}`);
+    set('donationCount', t('from {donations} donations by {donors} donors', { donations: data.donationCount, donors: data.donorCount }));
     set('verifiedFamilies', data.verifiedFamilies);
-    set('familiesHelped', `${data.familiesHelped} received support, ${data.fullyFundedFamilies} fully funded`);
+    set('familiesHelped', t('{helped} received support, {full} fully funded', { helped: data.familiesHelped, full: data.fullyFundedFamilies }));
+    set('paidOut', money(data.paidToInstitutions));
+    set('paidOutNote', t('{count} payments with a receipt checked by a second person; {waiting} raised but not yet paid out', {
+      count: data.confirmedPayouts, waiting: money(data.notYetPaidOut),
+    }));
     set('stillNeeded', money(data.stillNeeded));
-    set('totalNeed', `out of ${money(data.totalNeed)} in total`);
-    set('updatedAt', `Figures as of ${formatDate(data.updatedAt, true)}`);
+    set('totalNeed', t('out of {amount} in total', { amount: money(data.totalNeed) }));
+    set('updatedAt', t('Figures as of {date}', { date: formatDate(data.updatedAt, true) }));
     renderByNeed(data.byPurpose);
   } catch (err) {
     showMessage(document.getElementById('pageAlert'), err.message);
@@ -38,3 +42,5 @@ async function loadImpact() {
 }
 
 loadImpact();
+showTestBanner();
+document.addEventListener('langchange', loadImpact);
