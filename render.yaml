@@ -28,5 +28,7 @@ services:
         sync: false
       - key: FLW_WEBHOOK_SECRET_HASH
         sync: false
+      - key: PAYMENTS_MODE
+        value: test
 
       
