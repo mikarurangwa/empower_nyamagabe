@@ -6,6 +6,9 @@ process.env.ADMIN_EMAIL = 'admin@test.rw';
 process.env.ADMIN_PASSWORD = 'admin123';
 process.env.FLW_WEBHOOK_SECRET_HASH = 'hook-secret';
 process.env.AUTH_RATE_LIMIT = process.env.AUTH_RATE_LIMIT || '1000';
+process.env.API_RATE_LIMIT = process.env.API_RATE_LIMIT || '100000';
+process.env.DONATION_RATE_LIMIT = process.env.DONATION_RATE_LIMIT || '1000';
+process.env.UPLOAD_RATE_LIMIT = process.env.UPLOAD_RATE_LIMIT || '1000';
 
 const db = require('../../src/config/database');
 const runMigrations = require('../../migrations');
