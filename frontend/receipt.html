@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+  <div class="test-banner hidden" data-test-banner role="note">Pilot version: payments run in Flutterwave test mode. No real money is collected or paid out.</div>
   <header class="header">
     <div class="container header-inner">
       <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#256b45"/><circle cx="21" cy="11" r="5" fill="#f4c534"/><path d="M0 24c5-6 10-8 15-5 5-5 11-6 17-1v6a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f3f6f1"/></svg>Empower Nyamagabe</a>
@@ -15,6 +16,7 @@
         <li><a href="/#families">Families</a></li>
         <li><a href="/impact">Impact</a></li>
       </ul>
+      <div class="lang-switch" data-lang-switch></div>
       <div class="header-actions" style="display:flex;"><a href="/" class="btn btn-ghost btn-sm">Back to home</a></div>
     </div>
   </header>
@@ -33,6 +35,7 @@
         </div>
         <div class="alert" id="pageAlert" role="alert" hidden></div>
         <div id="receiptBody"></div>
+        <div id="payoutBody"></div>
         <p class="muted" style="margin-top:1.5rem">Payments are handled by Flutterwave. We don't store Mobile Money PINs or card numbers. Only the family code is shown to protect the family's privacy.</p>
       </div>
     </div>
@@ -69,6 +72,7 @@
     </div>
   </div>
 </footer>
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/receipt.js"></script>
 </body>
